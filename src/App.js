@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import html2canvas from 'html2canvas';
 
 export default function WhatsAppPreview() {
   const [headerText, setHeaderText] = useState('');
@@ -32,14 +33,13 @@ export default function WhatsAppPreview() {
     if (!previewRef.current) return;
 
     try {
-      const html2canvas = (await import('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/+esm')).default;
-      
       const canvas = await html2canvas(previewRef.current, {
-        backgroundColor: '#e5ddd5',
-        scale: 2,
-        logging: false,
-        useCORS: true
-      });
+  backgroundColor: '#e5ddd5',
+  scale: 2,
+  logging: false,
+  useCORS: true,
+});
+
 
       canvas.toBlob((blob) => {
         const url = URL.createObjectURL(blob);
